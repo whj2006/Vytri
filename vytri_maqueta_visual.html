@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYTRI — TRY A NEW YOU</title>
+<style>
+:root{
+  --ink:#191816; --paper:#f7f5f0; --sand:#e9e1d5; --taupe:#b8aa98;
+  --muted:#777168; --line:rgba(25,24,22,.17); --white:#fffefa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.announcement{background:var(--ink);color:#f7f5f0;text-align:center;padding:10px 16px;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+header{height:82px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--paper)}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-mark{font-family:Georgia,serif;font-size:43px;line-height:.8;font-weight:400;transform:scaleX(1.05);display:inline-block}
+.logo-word{font-size:19px;letter-spacing:.34em;font-weight:600}
+nav{display:flex;gap:34px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+nav a{padding:10px 0;position:relative}
+nav a:after{content:"";position:absolute;left:0;bottom:2px;width:0;height:1px;background:var(--ink);transition:.25s}
+nav a:hover:after{width:100%}
+.header-right{display:flex;gap:18px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.menu-toggle{display:none;background:none;border:0;font-size:22px}
+.hero{min-height:640px;display:grid;grid-template-columns:47% 53%;background:var(--sand)}
+.hero-copy{padding:100px 9% 85px 14%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--muted);margin:0 0 25px}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(54px,6.6vw,92px);font-weight:400;line-height:.98;letter-spacing:-.055em;margin:0 0 28px}
+h1 em{font-weight:400;color:#766c60}
+.hero-copy p{font-size:13px;line-height:1.9;max-width:330px;color:#625c53;margin-bottom:35px}
+.cta{display:inline-flex;align-items:center;gap:30px;background:var(--ink);color:var(--white);padding:17px 22px;font-size:10px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--ink);transition:.25s}
+.cta:hover{background:transparent;color:var(--ink)}
+.cta span{font-size:16px}
+.hero-image{position:relative;min-height:640px;background:#b8aa98 url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1500&q=85') center 35%/cover no-repeat}
+.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(233,225,213,.14),transparent 30%)}
+.hero-stamp{position:absolute;right:7%;bottom:7%;z-index:1;color:white;text-align:right;font-family:Georgia,serif;font-size:23px;line-height:1.2;text-shadow:0 1px 12px #333}
+.hero-stamp small{display:block;font:9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
+.marquee{padding:20px 0;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;text-align:center;font-family:Georgia,serif;font-size:16px;letter-spacing:.16em;color:#746b60}
+.section{padding:105px 7%}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:42px}
+.section-head h2{font:400 clamp(36px,4vw,54px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:0}
+.section-head p{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+.collection-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.collection-card{position:relative;min-height:540px;overflow:hidden;background:var(--sand)}
+.collection-card img{width:100%;height:540px;object-fit:cover;display:block;transition:transform .7s}
+.collection-card:hover img{transform:scale(1.035)}
+.collection-card:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.42))}
+.collection-info{position:absolute;z-index:1;bottom:31px;left:34px;color:white}
+.collection-info small{font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.collection-info h3{font:400 42px Georgia,serif;margin:8px 0 14px}
+.collection-info a{font-size:9px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.8);padding-bottom:7px}
+.edit{background:#e8e3da;display:grid;grid-template-columns:1fr 1fr;min-height:570px}
+.edit-image{min-height:570px;background:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1300&q=85') center/cover}
+.edit-copy{padding:10%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.edit-copy h2{font:400 clamp(42px,5vw,64px)/1.02 Georgia,serif;letter-spacing:-.05em;margin:0 0 22px}
+.edit-copy p{font-size:12px;line-height:1.9;color:#625c53;max-width:370px;margin-bottom:28px}
+.text-link{font-size:10px;letter-spacing:.17em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:9px}
+.smart{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:48% 52%;min-height:590px}
+.smart-copy{padding:100px 12% 90px 15%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.smart-copy .eyebrow{color:#b7aa98}
+.smart-copy h2{font:400 clamp(43px,5vw,66px)/1.02 Georgia,serif;letter-spacing:-.05em;margin:0 0 23px}
+.smart-copy p{font-size:12px;line-height:1.9;color:#c7c1b8;max-width:390px;margin-bottom:30px}
+.smart .cta{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.smart .cta:hover{background:transparent;color:var(--paper)}
+.smart-image{position:relative;background:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1300&q=85') center/cover}
+.smart-image:after{content:"";position:absolute;inset:0;background:rgba(25,24,22,.18)}
+.mirror-note{position:absolute;z-index:1;left:9%;bottom:9%;border:1px solid rgba(255,255,255,.65);padding:18px 22px;color:white;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.values{padding:95px 7%;text-align:center}
+.values h2{font:400 clamp(36px,4vw,52px) Georgia,serif;margin:0 0 55px}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;text-align:left}
+.value-grid article{border-top:1px solid var(--line);padding-top:22px}
+.value-grid .num{font:italic 20px Georgia,serif;color:#9b8e7d}
+.value-grid h3{font:400 23px Georgia,serif;margin:18px 0 12px}
+.value-grid p{font-size:11px;line-height:1.8;color:var(--muted);max-width:290px}
+.visit{background:var(--sand);padding:75px 7%;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.visit h2{font:400 clamp(35px,4vw,50px) Georgia,serif;margin:0 0 10px}
+.visit p{font-size:11px;color:#6d665d;letter-spacing:.04em;margin:0}
+footer{background:#191816;color:#f7f5f0;padding:60px 7% 25px}
+.footer-top{display:flex;justify-content:space-between;gap:35px;padding-bottom:55px}
+.footer-brand .logo-mark{font-size:47px}
+.footer-brand .logo-word{font-size:20px}
+.footer-brand p{font:italic 15px Georgia,serif;color:#b8aa98;margin:18px 0 0}
+.footer-links{display:flex;gap:75px}
+.footer-links h4{font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:#b8aa98;margin:0 0 18px}
+.footer-links a{display:block;font-size:11px;color:#e3ded6;margin:0 0 12px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.2);padding-top:20px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#a49d93}
+@media(max-width:800px){
+ header{height:70px;padding:0 5%}nav,.header-right{display:none}.menu-toggle{display:block}
+ .hero{grid-template-columns:1fr}.hero-copy{padding:75px 8%}.hero-image{min-height:480px}
+ .section{padding:75px 5%}.collection-card,.collection-card img{min-height:390px;height:390px}
+ .edit,.smart{grid-template-columns:1fr}.edit-image{min-height:430px}.edit-copy,.smart-copy{padding:75px 8%}.smart-image{min-height:430px}
+ .value-grid{grid-template-columns:1fr;gap:25px}.visit{align-items:flex-start;flex-direction:column}
+ .footer-top{flex-direction:column}.footer-links{gap:45px}
+}
+@media(max-width:520px){
+ .announcement{font-size:8px}.logo-mark{font-size:37px}.logo-word{font-size:16px}
+ .hero-image{min-height:400px}.section-head{display:block}.section-head p{margin-top:14px}
+ .collection-grid{grid-template-columns:1fr}.collection-card,.collection-card img{height:460px;min-height:460px}
+ .footer-links{gap:25px}.footer-bottom{gap:15px;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="announcement">Nueva temporada · Descubre una nueva forma de vestir</div>
+<header>
+  <a class="logo" href="#inicio" aria-label="VYTRI inicio"><span class="logo-mark">V</span><span class="logo-word">VYTRI</span></a>
+  <nav aria-label="Navegación principal">
+    <a href="#coleccion">Colección</a><a href="#editorial">Novedades</a><a href="#smart-mirror">Smart mirror</a><a href="#nosotros">Nosotros</a>
+  </nav>
+  <div class="header-right"><a href="#contacto">Contacto</a><span>ES / EN</span></div>
+  <button class="menu-toggle" aria-label="Abrir menú" onclick="document.querySelector('nav').style.display=document.querySelector('nav').style.display==='flex'?'none':'flex'">☰</button>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-copy">
+    <p class="eyebrow">VYTRI · Colección 2026</p>
+    <h1>Tu estilo.<br><em>Tu nueva</em><br>versión.</h1>
+    <p>Prendas actuales, actitud propia y una experiencia de compra pensada para descubrir quién quieres ser.</p>
+    <a class="cta" href="#coleccion">Explorar colección <span>↗</span></a>
+  </div>
+  <div class="hero-image" role="img" aria-label="Editorial de moda contemporánea">
+    <div class="hero-stamp">TRY A<br>NEW YOU<small>Valencia · Since 2026</small></div>
+  </div>
+</section>
+
+<div class="marquee">MENOS REGLAS&nbsp;&nbsp; · &nbsp;&nbsp;MÁS IDENTIDAD&nbsp;&nbsp; · &nbsp;&nbsp;TRY A NEW YOU&nbsp;&nbsp; · &nbsp;&nbsp;MENOS REGLAS</div>
+
+<section class="section" id="coleccion">
+  <div class="section-head"><h2>Encuentra tu<br>propia forma.</h2><p>01 / Colecciones</p></div>
+  <div class="collection-grid">
+    <article class="collection-card">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85" alt="Look de moda femenina">
+      <div class="collection-info"><small>Esenciales contemporáneos</small><h3>Ella</h3><a href="#editorial">Descubrir colección ↗</a></div>
+    </article>
+    <article class="collection-card">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1100&q=85" alt="Look de moda urbana">
+      <div class="collection-info"><small>Estilo sin etiquetas</small><h3>Él</h3><a href="#editorial">Descubrir colección ↗</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="edit" id="editorial">
+  <div class="edit-image" role="img" aria-label="Fotografía editorial de moda"></div>
+  <div class="edit-copy">
+    <p class="eyebrow">02 / Selección VYTRI</p>
+    <h2>Lo nuevo<br>se siente.</h2>
+    <p>Una selección de siluetas versátiles, texturas y detalles que transforman lo cotidiano. Encuentra piezas para combinar a tu manera.</p>
+    <a class="text-link" href="#contacto">Ver novedades&nbsp; ↗</a>
+  </div>
+</section>
+
+<section class="smart" id="smart-mirror">
+  <div class="smart-copy">
+    <p class="eyebrow">03 / Innovación VYTRI</p>
+    <h2>Prueba.<br>Explora.<br><em>Decide.</em></h2>
+    <p>Nuestro espejo inteligente convierte el probador en una experiencia más cómoda: descubre combinaciones, consulta otras tallas y explora opciones sin interrumpir tu momento.</p>
+    <a class="cta" href="#nosotros">Conoce la experiencia <span>↗</span></a>
+  </div>
+  <div class="smart-image" role="img" aria-label="Interior moderno y minimalista">
+    <div class="mirror-note">Tecnología que acompaña tu estilo</div>
+  </div>
+</section>
+
+<section class="values" id="nosotros">
+  <p class="eyebrow">04 / Nuestra filosofía</p>
+  <h2>La moda es una forma de expresión.</h2>
+  <div class="value-grid">
+    <article><span class="num">01</span><h3>Identidad</h3><p>No vestimos para encajar. Elegimos prendas que hablan de cada persona.</p></article>
+    <article><span class="num">02</span><h3>Experiencia</h3><p>Un espacio cuidado y una forma de comprar más sencilla, intuitiva y personal.</p></article>
+    <article><span class="num">03</span><h3>Innovación</h3><p>Unimos moda y tecnología para que descubrir tu próximo look sea más fácil.</p></article>
+  </div>
+</section>
+
+<section class="visit" id="contacto">
+  <div><p class="eyebrow">05 / Ven a conocernos</p><h2>Nos vemos en VYTRI.</h2><p>Aqua Multiespacio · Valencia</p></div>
+  <a class="cta" href="mailto:hola@vytri.es">Ponte en contacto <span>↗</span></a>
+</section>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="#inicio"><span class="logo-mark">V</span><span class="logo-word">VYTRI</span></a>
+      <p>— TRY A NEW YOU —</p>
+    </div>
+    <div class="footer-links">
+      <div><h4>Explora</h4><a href="#coleccion">Colección</a><a href="#editorial">Novedades</a><a href="#smart-mirror">Smart mirror</a></div>
+      <div><h4>VYTRI</h4><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a><a href="#contacto">Visítanos</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 VYTRI · TRY A NEW YOU</span><span>Valencia, España</span></div>
+</footer>
+</body>
+</html>
